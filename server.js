@@ -5,8 +5,8 @@ const cors = require("cors");
 const authRoutes = require("./routes/authRoutes");
 
 const app = express();
-const PORT = 5000;
-const MONGO_URI = "mongodb://127.0.0.1:27017/volunteer-coordination-db"; // or your Atlas URI
+const PORT = process.env.PORT || 5000;
+const MONGO_URI = process.env.MONGO_URI; // or your Atlas URI
 
 const reviewRoutes = require('./routes/reviewRoutes');
 const eventRoutes = require("./routes/eventRoutes");
