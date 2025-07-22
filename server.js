@@ -6,7 +6,7 @@ const authRoutes = require("./routes/authRoutes");
 
 const app = express();
 const PORT = 5000;
-const MONGO_URI = "mongodb://127.0.0.1:27017/volunteer-coordination-db"; // or your Atlas URI
+// const MONGO_URI = "mongodb://127.0.0.1:27017/volunteer-coordination-db"; // or your Atlas URI
 
 const reviewRoutes = require('./routes/reviewRoutes');
 const eventRoutes = require("./routes/eventRoutes");
@@ -31,15 +31,15 @@ app.use("/api/admin", adminRoutes);
 
 
 // DB Connection & Server Start
-mongoose.connect(MONGO_URI, {
+mongoose.connect(MONGODB_URI, {
   useNewUrlParser: true,
   useUnifiedTopology: true,
 })
 .then(() => {
-  console.log("MongoDB connected");
-  app.listen(PORT, () => console.log(`Server running on http://localhost:${PORT}`));
+  console.log("✅ MongoDB connected");
+  app.listen(PORT, () => console.log(`🚀 Server running on port ${PORT}`));
 })
-.catch((err) => console.error("DB connection error:", err));
+.catch((err) => console.error("❌ DB connection error:", err));
 
 console.log("JWT Secret from .env:", process.env.JWT_SECRET);
 
